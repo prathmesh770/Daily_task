@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: rgb(80, 164, 112);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .task-box {
+            background: rgb(240, 241, 239);
+            padding: 25px;
+            width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(2, 17, 1, 0.1);
+        }
+
+        .task-box h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .task-box input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #d90b0b;
+        }
+
+        .task-box button,
+        .task-box input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .task-box input[type="submit"]:hover {
+            background: #218838;
+        }
+
+        .task-item {
+            margin-top: 10px;
+            padding: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+        }
+        .logout-form {
+            position: absolute;
+            top: 20px;
+            right: 20px;   /* change to left: 20px; if you want left side */
+                        }
+
+        .logout-form button {
+            padding: 8px 15px;
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .logout-form button:hover {
+            background-color: darkred;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div class="task-box">
+        <h2>Enter the tasks to do</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="task" placeholder="Enter your task to do!" required>
+            <input type="submit" value="Add Task">
+        </form>
+
+                <form method="POST" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+
+        {% for task in res %}
+            <div class="task-item">
+                <h3>task{{ forloop.counter }}</h3>
+                <p>{{ task.title }}</p>
+                <a href="{% url 'delete' task.srno %}" 
+           style="color:red; text-decoration:none;">
+            Delete
+        </a>
+            </div>
+            
+        {% endfor %}
+        
+    </div>
+</body>
+</html>
